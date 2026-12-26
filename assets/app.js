@@ -1,0 +1,11 @@
+const C=window.DEPT,K='odemaz-'+C.id,$=s=>document.querySelector(s);let mem=C.rows;
+try{const s=localStorage.getItem(K);if(s)mem=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}}
+function el(t,x){const n=document.createElement(t);if(x!==undefined)n.textContent=x;return n}
+function draw(){const q=$('#q').value.toLowerCase(),b=$('#rows');b.textContent='';mem.forEach((r,i)=>{if(!r.join(' ').toLowerCase().includes(q))return;const tr=el('tr');r.forEach((v,j)=>{const td=el('td');if(j==3){const s=el('select');C.statuses.forEach(o=>s.add(new Option(o,o)));s.value=v;s.setAttribute('aria-label','Status');s.onchange=()=>{r[3]=s.value;save();draw()};td.append(s)}else td.textContent=v;tr.append(td)});const td=el('td'),x=el('button','Delete');x.onclick=()=>{if(confirm('Delete this entry?')){mem.splice(i,1);save();draw()}};td.append(x);tr.append(td);b.append(tr)});
+$('#count').textContent=C.statuses.map(s=>s+': '+mem.filter(r=>r[3]==s).length).join(' · ')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=b.dataset.t)});
+$('#f').onsubmit=ev=>{ev.preventDefault();mem.unshift([...new FormData(ev.target)].map(x=>x[1]));save();ev.target.reset();draw()};$('#q').oninput=draw;
+$('#csv').onclick=()=>{const t=[C.fields,...mem].map(r=>r.map(v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\n');const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=C.id+'.csv';a.click()};
+$('#reset').onclick=()=>{if(confirm('Restore the sample entries?')){mem=JSON.parse(JSON.stringify(C.rows));save();draw()}};
+document.querySelectorAll('input[data-k]').forEach(i=>{const f=()=>{const r=i.closest('tr'),v=parseFloat(i.value),t=+r.dataset.t,ok=r.dataset.d=='min'?v>=t:v<=t,o=r.querySelector('output');o.textContent=isNaN(v)?'—':ok?'On target':'Off target';o.className=isNaN(v)?'':ok?'ok':'no'};i.oninput=f;f()});draw();
