@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odemaz Group</title>
+<meta name="claude:search" content="Company website for Odemaz Group with a moving network map and a separate page for each of eight services. Every service page has a small interactive demo with example data. Also lists departments and builds a project enquiry.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..850&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* layout: a signal network is the home page; each station opens its own page with a working demo */
+:root{--bg:#eef0f4;--panel:#fff;--fg:#0e1526;--mute:#525c73;--line:#cfd5e1;--f:'Archivo',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;--l:28%;--c:hsl(225 90% 52%);--good:#107a4d;--bad:#b3311f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b16;--panel:#0f1628;--fg:#e9edf7;--mute:#99a4c0;--line:#242f4b;--l:66%;--c:hsl(225 90% 70%);--good:#4fd29a;--bad:#ff8a75;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b16;--panel:#0f1628;--fg:#e9edf7;--mute:#99a4c0;--line:#242f4b;--l:66%;--c:hsl(225 90% 70%);--good:#4fd29a;--bad:#ff8a75;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f)}
+.w{max-width:70rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+.bar .w{display:flex;align-items:center;gap:1rem;padding-block:.7rem;flex-wrap:wrap}
+.logo{font-weight:850;font-stretch:125%;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;margin-right:auto;font-size:.9rem}
+.bar nav{display:flex;gap:1rem;font-size:.9rem}
+.bar nav a{text-decoration:none;border-bottom:2px solid transparent}.bar nav a[aria-current]{border-color:var(--c)}
+h1{font-size:clamp(2.1rem,6.5vw,4.4rem);line-height:1.02;font-stretch:120%;font-weight:800;margin:0 0 1rem;text-wrap:balance}
+h2{font-size:1.5rem;font-stretch:112%;margin:3rem 0 1rem}
+h3{margin:0 0 .3rem;font-size:1.1rem}
+.lead{color:var(--mute);max-width:56ch;font-size:1.1rem;margin:0}
+.hero{padding:3rem 0 1.5rem}
+button,.btn{font:inherit;font-weight:650;padding:.55rem 1rem;border:1.5px solid var(--c);background:none;color:var(--fg);border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block}
+button.go,.btn.go,button[aria-pressed="true"]{background:var(--c);color:var(--bg)}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+input,select,textarea{font:inherit;width:100%;padding:.5rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:3px}
+label{display:block;font-size:.85rem;color:var(--mute);min-width:0}
+/* map */
+.map{position:relative;aspect-ratio:1000/600;max-width:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map path{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.map path.on{opacity:1;stroke-width:10}
+.st{position:absolute;transform:translate(-50%,-50%);width:13rem;max-width:24%;background:var(--panel);border:2px solid var(--c);border-radius:999px;padding:.55rem .8rem;text-align:center;text-decoration:none;font-weight:700;font-size:clamp(.7rem,1.35vw,.95rem);line-height:1.2;transition:transform .2s,background .2s}
+.st:hover,.st:focus-visible{background:var(--c);color:var(--bg);transform:translate(-50%,-50%) scale(1.08)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:14%;aspect-ratio:1;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font:600 clamp(.55rem,1.3vw,.9rem) var(--m);text-align:center}
+.ticker{font:400 .85rem var(--m);color:var(--mute);min-height:5em;border-top:1px dashed var(--line);padding-top:.6rem}
+/* service pages */
+.cols{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line)}
+.cols>*{flex:1 1 16rem;background:var(--panel);padding:1.1rem;min-width:0;text-decoration:none}
+.cols>a:hover{background:var(--c);color:var(--bg)}
+.cols p{margin:0;color:var(--mute);font-size:.95rem}.cols>a:hover p{color:var(--bg)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem 0}
+.steps li{counter-increment:s;flex:1 1 11rem;border-top:5px solid var(--c);padding:.6rem 1rem 0 0;font-weight:650}
+.steps li::before{content:counter(s);display:block;font:600 .8rem var(--m);color:var(--c)}
+.demo{background:var(--panel);border:2px solid var(--c);border-radius:6px;padding:1.2rem}
+.demo>.note{font:400 .78rem var(--m);color:var(--mute);margin:0 0 1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem}
+.big{font:600 2rem var(--m);font-variant-numeric:tabular-nums}
+.ok{color:var(--good)}.ko{color:var(--bad)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line)}
+meter,progress{width:100%;height:.8rem;accent-color:var(--c)}
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:3rem 0 0}
+footer{border-top:1px solid var(--line);margin-top:4rem;font-size:.85rem;color:var(--mute)}footer .w{padding-block:1.5rem}
+.view{animation:in .45s ease-out}@keyframes in{from{transform:translateY(14px);opacity:.3}}
+.dot{transition:transform .6s linear}
+.scan{animation:scan 1.6s ease-in-out infinite alternate}@keyframes scan{to{transform:translateY(120px)}}
+@media(max-width:700px){.map{aspect-ratio:auto;display:flex;flex-direction:column;gap:.6rem;border-left:5px solid var(--c);padding-left:1rem;margin-left:.3rem}.map svg,.hub{display:none}.st,.st:hover,.st:focus-visible{position:static;transform:none;width:auto;max-width:none;font-size:1rem;text-align:left;border-radius:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pulse{display:none}}
+</style>
+<div class="bar"><div class="w"><a class="logo" href="#home">Odemaz Group</a><nav aria-label="Main"><a href="#home">Network</a><a href="#services">Services</a><a href="#departments">Departments</a><a href="#start">Start a project</a></nav></div></div>
+<main class="w" id="app"></main>
+<footer><div class="w">Odemaz Group is a project portfolio presented as a company. All demo figures are examples. Visa assistance is independent and not affiliated with any embassy, consulate or visa centre, and no approval is guaranteed.</div></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers=[];const every=(f,ms)=>timers.push(setInterval(f,ms)),later=(f,ms)=>timers.push(setTimeout(f,ms));
+const col=h=>`hsl(${h} 75% var(--l))`;
+const table=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const S=[
+{id:'procurement',n:'Procurement and supply chain',h:225,x:17,y:14,p:'From a production need to a closed purchase order.',
+s:['Production needs planning','Purchase order tracking','Supplier follow-up','Stock and requirement comparison'],
+f:['Need is raised','Stock is compared','Order is sent','Delivery closes it'],
+t:[['Procurement platform','Needs by supplier, open orders, phases, plant views and Excel export.'],['ProcureOS','Parts, batches and stock entries with a file and part-number viewer.'],['ProcureLens','Upload two files and compare them row by row.']],
+dt:'Order calculator',demo(el){el.innerHTML=`<div class="grid"><label>Parts needed<input id="need" type="number" min="0" value="1200"></label><label>In stock<input id="stk" type="number" min="0" value="350"></label><label>Already on order<input id="po" type="number" min="0" value="400"></label><label>Pack size<input id="pk" type="number" min="1" value="100"></label></div><p>Order now<br><span class="big" id="out"></span></p><progress id="cov" max="100"></progress><p id="msg"></p>`;
+const run=()=>{const v=i=>Math.min(1e9,Math.max(0,Math.floor(+$('#'+i,el).value||0))),need=v('need'),have=v('stk')+v('po'),pk=v('pk')||1,q=Math.ceil(Math.max(0,need-have)/pk)*pk,c=need?Math.min(100,Math.round(have/need*100)):100;$('#out',el).textContent=q.toLocaleString('en-US')+(q===1?' part':' parts');$('#cov',el).value=c;$('#msg',el).innerHTML=q?`<span class="ko">${c}% of the need is covered.</span>`:'<span class="ok">The need is fully covered.</span>'};el.oninput=run;run()}},
+{id:'supplier',n:'Supplier onboarding',h:190,x:50,y:8,p:'Get every supplier coded, complete and answering.',
+s:['Supplier master data','Code creation requests','Batch email follow-up','Rollout kick-offs and training'],
+f:['Collect the data','Chase what is missing','Create the code','Train the supplier'],
+t:[['Supplier follow-up tool','Tracks missing fields and days since contact, sends personalised batches and exports status.'],['Deployment toolkits','Kick-off, training, escalation and follow-up material for multi-plant rollouts.']],
+dt:'Follow-up board',demo(el){const d=[['Example Metals',3,12],['Sample Plastics',0,2],['Demo Cables',1,21],['Test Coatings',2,6]];const draw=()=>{const n=d.filter(r=>r[1]).length;el.innerHTML=table(['Supplier','Missing fields','Days since contact','Status'],d.map(r=>[r[0],r[1],r[2],r[1]?(r[2]?'<span class="ko">To chase</span>':'Reminder sent'):'<span class="ok">Complete</span>']))+`<p class="row"><button class="go" id="send">Send reminders</button><button id="reply">Receive a reply</button><span>${n} incomplete</span></p>`;$('#send',el).onclick=()=>{d.forEach(r=>{if(r[1])r[2]=0});draw()};$('#reply',el).onclick=()=>{const r=d.find(r=>r[1]);if(r){r[1]=0;r[2]=0}draw()}};draw()}},
+{id:'plant',n:'Plant operations and maintenance',h:32,x:83,y:14,p:'Keep machines running and interventions traceable.',
+s:['Intervention management','Preventive maintenance plans','Spare parts inventory','Budget and KPI reporting'],
+f:['Alert comes in','Technician is assigned','Repair is logged','Report is signed'],
+t:[['Plant Operations','Asset library, missions, technician profiles, signatures, PDF reports and alerts.']],
+dt:'Shop floor',demo(el){const m=Array(8).fill(true);let done=0;el.innerHTML=`<div class="grid">${m.map((_,i)=>`<button data-i="${i}"></button>`).join('')}</div><p id="msg" aria-live="polite"></p>`;const draw=()=>{$$('[data-i]',el).forEach((b,i)=>b.innerHTML=`Machine ${i+1}<br><span class="${m[i]?'ok':'ko'}">${m[i]?'Running':'Stopped, tap to repair'}</span>`);const u=m.filter(Boolean).length;$('#msg',el).textContent=`${u} of 8 running. ${done} interventions closed.`};el.onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!m[b.dataset.i]){m[b.dataset.i]=true;done++;draw()}};m[2]=false;draw();every(()=>{const i=Math.random()*8|0;if(m.filter(x=>!x).length<3){m[i]=false;draw()}},3500)}},
+{id:'engineering',n:'Rail electrical engineering',h:268,x:12,y:50,p:'Find and trace any circuit in a train schematic.',
+s:['Schematic search','Circuit tracing','Work tracking sheets','Assisted analysis with a local model'],
+f:['Pick the component','Trace its supply','Open the right breaker','Record the work'],
+t:[['Schematic analyst','Search schematics, trace systems and sub-systems, and identify which circuit breakers to open.']],
+dt:'Which breaker do I open?',demo(el){const P=[['Door control','Q1'],['Cab lighting','Q2'],['Ventilation','Q3']];el.innerHTML=`<p class="row">${P.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p[0]}</button>`).join('')}</p><svg viewBox="0 0 425 180" style="width:100%" role="img" aria-label="Simplified three circuit diagram"><path d="M20 90H80" stroke="currentColor" stroke-width="4"/><path d="M80 30V150" stroke="currentColor" stroke-width="4"/>${P.map((p,i)=>{const y=30+i*60;return `<g data-g="${i}" stroke="currentColor" fill="none" stroke-width="3" opacity=".55"><path d="M80 ${y}H150M190 ${y}H290"/><rect x="150" y="${y-12}" width="40" height="24"/><circle cx="302" cy="${y}" r="12"/><text x="170" y="${y+4}" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">${p[1]}</text><text x="320" y="${y+4}" fill="currentColor" stroke="none" font-size="15">${p[0]}</text></g>`}).join('')}</svg><p id="msg" aria-live="polite"></p>`;const pick=i=>{$$('[data-i]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));$$('[data-g]',el).forEach(g=>{const on=g.dataset.g==i;g.setAttribute('opacity',on?1:.55);g.style.color=on?'var(--c)':''});$('#msg',el).textContent=`Open breaker ${P[i][1]} to isolate ${P[i][0].toLowerCase()}. Illustrative circuit only.`};el.onclick=e=>{const b=e.target.closest('[data-i]');if(b)pick(b.dataset.i)};pick(0)}},
+{id:'visa',n:'Visa assistance',h:345,x:88,y:50,p:'A clear file, from first question to appointment.',
+s:['Application case review','Document preparation','Appointment booking support','Flight, hotel and insurance reservations'],
+f:['Review your case','Prepare the file','Book the appointment','Follow the request'],
+t:[['VisaMa','Online application with applicant details, photo and tracking.'],['EuroVisa Pro','Client portal for Schengen requests with country and service selection.']],
+dt:'Is my file ready?',demo(el){const d=['Valid passport','Application form','Recent photos','Travel insurance','Flight reservation','Accommodation proof','Bank statements','Work or study certificate'];el.innerHTML=`<div class="grid">${d.map(x=>`<label><input type="checkbox" style="width:auto"> ${x}</label>`).join('')}</div><p><progress id="pr" max="8" value="0"></progress></p><p id="msg" aria-live="polite"></p>`;const run=()=>{const n=$$('input:checked',el).length;$('#pr',el).value=n;$('#msg',el).textContent=`${n} of 8 ready. This is a general list. Check the official requirements for your destination and visa type.`};el.oninput=run;run()}},
+{id:'mobility',n:'Fleet and car rental',h:150,x:17,y:86,p:'Every car, client and payment on one screen.',
+s:['Fleet register','Rentals and payment follow-up','Alerts','Vehicle map demo'],
+f:['Car is booked','Keys go out','Payment is tracked','Car comes back'],
+t:[['FleetDesk','Fleet, clients, rentals and alerts with a 3D map demo using simulated vehicle movement.']],
+dt:'Simulated fleet map',demo(el){const c=[[40,40,1,0],[200,100,0,1],[320,160,-1,0]];el.innerHTML=`<svg viewBox="0 0 400 200" style="width:100%" role="img" aria-label="Three simulated cars on a street grid"><path d="M0 40H400M0 100H400M0 160H400M40 0V200M120 0V200M200 0V200M280 0V200M360 0V200" stroke="var(--line)" stroke-width="10"/>${c.map((_,i)=>`<g class="dot"><circle r="14" fill="var(--c)"/><text y="6" text-anchor="middle" font-size="17" fill="var(--bg)">${i+1}</text></g>`).join('')}</svg><p class="row"><button id="play" class="go">Pause</button><span id="msg"></span></p>`;let on=!still;const dots=$$('.dot',el);const draw=()=>{dots.forEach((d,i)=>d.style.transform=`translate(${c[i][0]}px,${c[i][1]}px)`);$('#play',el).textContent=on?'Pause':'Move cars';$('#msg',el).textContent=on?'3 cars moving':'Stopped'};$('#play',el).onclick=()=>{on=!on;draw()};draw();every(()=>{if(!on)return;c.forEach(a=>{if((a[0]-40)%80==0&&(a[1]-40)%60==0){const o=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>a[0]+dx*80>=40&&a[0]+dx*80<=360&&a[1]+dy*60>=40&&a[1]+dy*60<=160),p=o[Math.random()*o.length|0];a[2]=p[0];a[3]=p[1]}a[0]+=a[2]*20;a[1]+=a[3]*20});draw()},600)}},
+{id:'careers',n:'Career services',h:48,x:50,y:92,p:'Job applications written for the role, not copied and pasted.',
+s:['Application email drafting','Contact list management','Campaign follow-up'],
+f:['Describe your profile','Draft the email','Review it','Send and track'],
+t:[['CareerBlast','Builds tailored job emails from a profile and keeps a sending log.']],
+dt:'Draft an application email',demo(el){el.innerHTML=`<div class="grid"><label>Your name<input id="nm" value="Alex Example"></label><label>Role<input id="rl" value="Supply chain analyst"></label><label>Company<input id="co" value="Example Company"></label><label>Key skill<input id="sk" value="supplier follow-up"></label></div><p><label>Draft<textarea id="tx" rows="14"></textarea></label></p><button class="go" id="cp">Copy draft</button>`;const run=()=>{const v=i=>$('#'+i,el).value;$('#tx',el).value=`Subject: Application for ${v('rl')}\n\nDear hiring team at ${v('co')},\n\nI would like to apply for the ${v('rl')} position. My experience includes ${v('sk')}, and I would be glad to show how it can help your team.\n\nKind regards,\n${v('nm')}`};el.oninput=e=>{if(e.target.id!=='tx')run()};$('#cp',el).onclick=e=>copy($('#tx',el),e.target);run()}},
+{id:'identity',n:'Identity and secure access',h:205,x:83,y:86,p:'A face check before sign-in.',
+s:['Portal sign-in','Face verification','Access blocking for operators'],
+f:['Camera frames the face','Image is compared','Password is entered','Access is granted or blocked'],
+t:[['Biometric access','A browser prototype that compares the camera image with a stored photo. It has no liveness check, so it is not strong security on its own.']],
+dt:'Sign-in flow, animated',demo(el){el.innerHTML=`<svg viewBox="0 0 200 160" style="width:min(100%,18rem);display:block;margin:auto" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="3"><path d="M40 40V20H60M140 20H160V40M160 120V140H140M60 140H40V120"/><ellipse cx="100" cy="75" rx="34" ry="44"/><path d="M84 68h8M108 68h8M86 96q14 10 28 0"/></g><path id="ln" d="M45 22H155" stroke="var(--c)" stroke-width="4"/></svg><p class="row"><button class="go" id="run">Run the check</button><span id="msg" aria-live="polite">No camera is used here.</span></p>`;$('#run',el).onclick=e=>{e.target.disabled=true;const l=$('#ln',el),m=$('#msg',el);l.classList.add('scan');m.textContent='Scanning...';later(()=>m.textContent='Comparing with the stored photo...',1200);later(()=>{l.classList.remove('scan');m.innerHTML='<span class="ok">Simulated match. Password step would follow.</span>';e.target.disabled=false},2600)}}}
+];
+const D=[['Direction and governance','General management, general secretariat, strategy, internal audit, management control, quality, risk and compliance, legal, communications'],['Finance and people','Finance, accounting, treasury, purchasing, human resources, training, payroll, general services, health and safety'],['Technology','Information systems, cybersecurity, data and analytics, data protection'],['Business and operations','Sales, marketing, customer service, operations, logistics, project management, innovation, international development']];
+function copy(t,b){const fail=()=>{t.focus();t.select();b.textContent='Selected, press copy'};try{navigator.clipboard.writeText(t.value).then(()=>b.textContent='Copied',fail)}catch(e){fail()}}
+const cards=()=>`<div class="cols">${S.map(s=>`<a href="#${s.id}" style="--c:${col(s.h)};border-top:6px solid var(--c)"><h3>${s.n}</h3><p>${s.p}</p></a>`).join('')}</div>`;
+const views={
+home(a){const route=s=>{const x=s.x*10,y=s.y*6,mx=500+(x-500)*.45;return `M500 300L${mx} 300L${x} ${y}`};
+a.innerHTML=`<div class="hero"><h1>Eight services, one network.</h1><p class="lead">Built in Morocco. Software for supply chains, factories, rail engineering and client services. Choose a station to open its page.</p></div><div class="map"><svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">${S.map((s,i)=>`<path id="p${s.id}" d="${route(s)}" stroke="${col(s.h)}"/><circle class="pulse" r="7" fill="${col(s.h)}"><animateMotion dur="${2.6+i*.3}s" repeatCount="indefinite" path="${route(s)}"/></circle>`).join('')}</svg><div class="hub">ODEMAZ<br>HUB</div>${S.map(s=>`<a class="st" href="#${s.id}" data-id="${s.id}" style="left:${s.x}%;top:${s.y}%;--c:${col(s.h)}">${s.n}</a>`).join('')}</div><p class="ticker" id="tk">Hover or focus a station to see where it leads.</p><h2>Every service has its own page</h2>${cards()}`;
+const show=id=>{const s=S.find(s=>s.id===id);$$('.map path[id]',a).forEach(p=>p.classList.toggle('on',p.id==='p'+id));$('#tk',a).textContent=`${s.n}: ${s.f.join(' → ')}`};
+$$('.st',a).forEach(l=>{l.onpointerenter=l.onfocus=()=>{clearInterval(auto);show(l.dataset.id)}});let k=0;const auto=still?0:setInterval(()=>show(S[k++%S.length].id),2800);timers.push(auto)},
+services(a){a.innerHTML=`<div class="hero"><h1>Services</h1><p class="lead">Open a service to see what it covers, how it runs and a working demo.</p></div>${cards()}`},
+departments(a){a.innerHTML=`<div class="hero"><h1>Inside the group</h1><p class="lead">Pick a family to see its departments.</p></div><p class="row">${D.map((d,i)=>`<button data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('')}</p><div class="cols" id="dl"></div>`;const pick=i=>{$$('[data-i]',a).forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));$('#dl',a).innerHTML=D[i][1].split(', ').map(x=>`<div><h3>${x[0].toUpperCase()+x.slice(1)}</h3></div>`).join('')};a.onclick=e=>{const b=e.target.closest('[data-i]');if(b)pick(b.dataset.i)};pick(0)},
+start(a){a.innerHTML=`<div class="hero"><h1>Start a project</h1><p class="lead">Choose services and describe your need. You get a short brief to copy and send to your Odemaz contact. Nothing is sent from this page.</p></div><div class="demo"><p class="row">${S.map(s=>`<button data-s="${s.n}" aria-pressed="false">${s.n}</button>`).join('')}</p><p><label>Your need<textarea id="need2" rows="3"></textarea></label></p><p><label>Brief<textarea id="brief" rows="7" readonly></textarea></label></p><button class="go" id="cp2">Copy brief</button></div>`;const run=()=>{const s=$$('[aria-pressed="true"]',a).map(b=>'- '+b.dataset.s);$('#brief',a).value=`Project enquiry for Odemaz Group\n\nServices:\n${s.join('\n')||'- not chosen yet'}\n\nNeed:\n${$('#need2',a).value||'not described yet'}`};a.onclick=e=>{const b=e.target.closest('[data-s]');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');run()}};a.oninput=run;$('#cp2',a).onclick=e=>copy($('#brief',a),e.target);run()}
+};
+function service(a,i){const s=S[i],p=S[(i+7)%8],n=S[(i+1)%8];a.innerHTML=`<div class="hero"><p><a href="#home">Network</a> / ${s.n}</p><h1>${s.n}</h1><p class="lead">${s.p}</p></div><ol class="steps">${s.f.map(x=>`<li>${x}</li>`).join('')}</ol><h2>${s.dt}</h2><div class="demo"><p class="note">Demo with example data. Nothing is saved or sent.</p><div id="d"></div></div><h2>What we do</h2><div class="cols">${s.s.map(x=>`<div><h3>${x}</h3></div>`).join('')}</div><h2>Built for it</h2><div class="cols">${s.t.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div><div class="pager"><a class="btn" href="#${p.id}">← ${p.n}</a><a class="btn go" href="#${n.id}">${n.n} →</a></div>`;s.demo($('#d',a))}
+function render(){timers.forEach(clearInterval);timers=[];
+const h=location.hash.slice(1),i=S.findIndex(s=>s.id===h),name=i>=0||Object.hasOwn(views,h)?h:'home';
+const old=$('#app'),a=document.createElement('main');a.id='app';a.className='w view';old.replaceWith(a);
+document.documentElement.style.setProperty('--c',i>=0?col(S[i].h):col(225));
+$$('.bar nav a').forEach(l=>l.hash==='#'+name?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+i>=0?service(a,i):views[name](a);scrollTo(0,0)}
+addEventListener('hashchange',render);render();
+</script>
