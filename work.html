@@ -3,77 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TaskHouse</title>
+<title>TaskHouse | Paid freelance tasks</title>
 <style>
+:root{--ink:#14211c;--muted:#5b6a63;--green:#14573a;--tint:#e8f1ec;--line:#dfe5e1;--bg:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#f7f6f2;color:#1d2421;line-height:1.6}
-main,header{max-width:820px;margin:auto;padding:24px 16px}
-h1{font-size:2rem;line-height:1.2;margin:.3em 0}
-h2{margin-top:2em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{background:#fff;border:1px solid #ddd9cf;border-radius:10px;padding:16px}
-.card h3{margin:0 0 4px}
-.rule{background:#e4f1e8;border-left:5px solid #1f6b45;padding:14px 16px;border-radius:6px}
-label{display:block;margin-top:12px;font-weight:600}
-input,select,textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:6px;font:inherit}
-button,.btn{display:inline-block;margin-top:16px;background:#1f6b45;color:#fff;border:0;border-radius:6px;padding:12px 20px;font:inherit;text-decoration:none;cursor:pointer}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+nav strong{margin-right:auto;font-size:1.2rem;color:var(--green)}
+nav a{color:var(--ink);text-decoration:none;font-size:.95rem}
+.hero{background:var(--tint);padding:72px 0}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 16px;max-width:18ch}
+h2{font-size:1.7rem;margin:0 0 8px}
+h3{margin:0 0 6px;font-size:1.05rem}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 24px}
+section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:24px}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;margin-bottom:10px}
+.btn,button{font:inherit;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:8px;padding:11px 20px;text-decoration:none;display:inline-block}
+.alt{background:#fff;color:var(--green)}
+input,select,textarea{font:inherit;width:100%;padding:11px;border:1px solid #bcc7c1;border-radius:8px;background:#fff}
+label{display:block;font-weight:600;margin:14px 0 4px}
+.narrow{max-width:560px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:480px){nav .wrap{gap:12px;padding:0 14px}nav a{font-size:.8rem}nav strong{font-size:1rem}}
+footer{padding:32px 0 100px;color:var(--muted);font-size:.9rem}
+#fab{position:fixed;right:18px;bottom:18px;z-index:10;border-radius:40px;box-shadow:0 6px 20px #0003}
+#chat{position:fixed;right:18px;bottom:82px;width:370px;height:540px;max-height:calc(100vh - 100px);max-width:calc(100vw - 36px);z-index:10;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0003;display:flex;flex-direction:column;overflow:hidden}
+.head{background:var(--green);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.head small{display:block;opacity:.85}
+.head button{background:transparent;border:0;padding:4px 8px;font-size:1.3rem}
+.log{flex:1;overflow-y:auto;padding:14px;background:#f6f8f7}
+.msg{margin:0 0 8px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);width:fit-content;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{margin-left:auto;background:var(--tint)}
+.foot{border-top:1px solid var(--line);padding:10px}
+.row{display:flex;gap:8px}
+.row button{padding:9px 14px}
+#choices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#choices button{padding:6px 12px;font-size:.9rem}
+#login label{margin-top:6px}
+#login button{margin-top:10px;width:100%}
+.link{background:none;border:0;color:var(--green);text-decoration:underline;padding:4px 0}
 </style>
 </head>
 <body>
-<header>
-  <strong>TaskHouse</strong>
-  <h1>Real tasks. Paid by us. Free to join.</h1>
-  <p>We send you work, you deliver it, we check it and we pay you.</p>
-  <a class="btn" href="#apply">Apply</a> <a class="btn" href="#chat">Chat with us</a>
-</header>
-<main>
-  <p class="rule"><strong>You never pay us.</strong> No deposit, registration fee, VIP level or upgrade. Anyone asking you for money in our name is not us.</p>
 
-  <h2>Tasks</h2>
+<nav><div class="wrap">
+  <strong>TaskHouse</strong>
+  <a href="#services">Tasks</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#apply">Apply</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Real work. Clear price. Paid to you.</h1>
+  <p class="lead">TaskHouse sends freelance tasks to people who can do them. You see the price and deadline before you accept, and you never pay to work with us.</p>
+  <a class="btn" href="#apply">Apply for tasks</a> <button class="alt" type="button" data-chat>Talk to reception</button>
+</div></header>
+
+<main>
+<section id="services"><div class="wrap">
+  <h2>Tasks we offer</h2>
+  <p class="lead">Choose the work that matches your skills.</p>
   <div class="grid">
     <div class="card"><h3>Translation</h3>Arabic, French and English texts.</div>
-    <div class="card"><h3>Data entry</h3>Typing and organising information into spreadsheets.</div>
+    <div class="card"><h3>Data entry</h3>Typing and organising information in spreadsheets.</div>
     <div class="card"><h3>Design</h3>Social media posts, flyers and simple logos.</div>
     <div class="card"><h3>Video captions</h3>Writing and timing subtitles.</div>
   </div>
+</div></section>
 
+<section id="how"><div class="wrap">
   <h2>How it works</h2>
-  <ol>
-    <li>Apply with your skills.</li>
-    <li>We send a task with its instructions, deadline and price in DH.</li>
-    <li>You accept or decline. There is no penalty for declining.</li>
-    <li>You deliver the work.</li>
-    <li>We review it within 2 days. If something is wrong, we say what to fix.</li>
-    <li>We pay by bank transfer within 7 days of approval.</li>
-  </ol>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>Apply</h3>Tell us your skills and experience.</div>
+    <div class="card"><span class="num">2</span><h3>Accept a task</h3>You get instructions, a deadline and a price in DH. Declining is fine.</div>
+    <div class="card"><span class="num">3</span><h3>Deliver</h3>We review within 2 days and tell you if anything needs fixing.</div>
+    <div class="card"><span class="num">4</span><h3>Get paid</h3>Bank transfer within 7 days of approval.</div>
+  </div>
+</div></section>
 
-  <h2 id="apply">Apply</h2>
+<section id="faq"><div class="wrap narrow">
+  <h2>Questions</h2>
+  <details><summary>Do I pay anything to join?</summary><p>No. There is no deposit, registration fee, level or upgrade. Anyone asking for money in our name is not us.</p></details>
+  <details><summary>How is the price decided?</summary><p>Each task has its own price in DH, shown before you accept.</p></details>
+  <details><summary>When do you need my bank details?</summary><p>Only when a payment is due. Never send them with your application, and never send a password or card code.</p></details>
+</div></section>
+
+<section id="apply"><div class="wrap narrow">
+  <h2>Apply</h2>
+  <p class="lead">This opens your email app with your application ready to send.</p>
   <form id="f">
-    <label for="n">Name</label><input id="n" required>
+    <label for="n">Full name</label><input id="n" autocomplete="name" required>
     <label for="s">Main skill</label>
     <select id="s"><option>Translation</option><option>Data entry</option><option>Design</option><option>Video captions</option></select>
     <label for="m">Your experience</label><textarea id="m" rows="4" required></textarea>
-    <button type="submit">Send by email</button>
-    <p>Don't send bank details or ID numbers with your application.</p>
+    <p><button>Send application</button></p>
   </form>
-
-  <h2 id="chat">Chat with us</h2>
-  <p>Questions about a task or a payment? Sign in and write to us. We will never ask you for money.</p>
-  <p id="off" hidden>Chat could not load here. Open the page in your browser with an internet connection, or use the application form.</p>
-  <form id="login">
-    <label for="email">Email</label><input type="email" id="email" autocomplete="email" required>
-    <label for="pass">Password</label><input type="password" id="pass" autocomplete="current-password" required>
-    <button>Sign in</button>
-  </form>
-  <div id="box" hidden>
-    <p><span id="who"></span> <button type="button" id="logout">Sign out</button></p>
-    <select id="list" hidden aria-label="Conversation"></select>
-    <div id="msgs" class="card" style="height:320px;overflow-y:auto"></div>
-    <form id="send"><input id="text" maxlength="1000" autocomplete="off" placeholder="Write a message" required><button>Send</button></form>
-  </div>
+</div></section>
 </main>
+
+<footer><div class="wrap">TaskHouse. We pay for delivered work. We never ask workers for money.</div></footer>
+
+<button id="fab" type="button" data-chat>Chat</button>
+
+<div id="chat" role="dialog" aria-label="Chat" hidden>
+  <div class="head">
+    <div><b id="title">Reception</b><small id="sub">Automated assistant</small></div>
+    <button type="button" id="close" aria-label="Close chat">&times;</button>
+  </div>
+  <select id="list" aria-label="Conversation" hidden></select>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="foot">
+    <div id="choices"></div>
+    <form id="login" hidden>
+      <label for="email">Email</label><input type="email" id="email" autocomplete="email" required>
+      <label for="pass">Password</label><input type="password" id="pass" autocomplete="current-password" required>
+      <button>Sign in and continue</button>
+    </form>
+    <form id="send" class="row"><input id="text" maxlength="1000" autocomplete="off" placeholder="Write a message" aria-label="Message" required><button>Send</button></form>
+    <button type="button" class="link" id="logout" hidden>Sign out</button>
+  </div>
+</div>
+
 <script>
-// Replace with your real email address
+// Replace with the email that receives applications
 const EMAIL = "contact@example.com";
 document.getElementById("f").addEventListener("submit", e => {
   e.preventDefault();
@@ -82,6 +139,7 @@ document.getElementById("f").addEventListener("submit", e => {
     "&body=" + encodeURIComponent("Name: " + v("n") + "\nSkill: " + v("s") + "\n\n" + v("m"));
 });
 </script>
+
 <script type="module">
 // Same Firebase project as the maintenance app
 const firebaseConfig = {
@@ -90,77 +148,161 @@ const firebaseConfig = {
   projectId: "cars-website-558c0",
   appId: "1:142475379783:web:2849d07fb6eb8da4715d62"
 };
-// 2. The account that answers all chats
+// The account that answers all chats
 const ADMIN = "mohamed.aouladzerouali@jobson.com";
 
 const $ = id => document.getElementById(id);
-start().catch(e => { console.error(e); $("off").hidden = false; $("login").hidden = true; });
+const answers = {
+  "Applying": "Fill in the Apply form on this page with your skill and experience. Joining is free.",
+  "A task": "Every task comes with instructions, a deadline and a price. We review your work within 2 days.",
+  "A payment": "We pay by bank transfer within 7 days of approval. We never ask you to pay first."
+};
+let step = "name", name = "", topic = "", question = "";
+let fb, user, conv, stopMsgs, stopList;
 
-async function start() {
+function bubble(text, mine) {
+  const p = document.createElement("p");
+  p.className = "msg" + (mine ? " me" : "");
+  p.textContent = text;
+  $("log").append(p);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+function choices(items) {
+  $("choices").replaceChildren(...items.map(([label, run]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "alt"; b.textContent = label;
+    b.onclick = () => { choices([]); bubble(label, true); run(); };
+    return b;
+  }));
+}
+
+// Reception: scripted, works without signing in
+function welcome() {
+  step = "name"; choices([]); $("log").replaceChildren();
+  bubble("Hello, I'm the TaskHouse automated receptionist. What is your name?");
+}
+function pickTopic() {
+  step = "topic";
+  bubble("What can I help you with?");
+  choices(["Applying", "A task", "A payment", "Something else"].map(t => [t, () => {
+    topic = t;
+    if (!answers[t]) return askQuestion();
+    step = "after";
+    bubble(answers[t]);
+    choices([
+      ["That helps", () => { bubble("Great. Choose another subject whenever you like."); pickTopic(); }],
+      ["Talk to a person", askQuestion]
+    ]);
+  }]));
+}
+function askQuestion() {
+  step = "question";
+  bubble("Please write your question in one message, and I'll pass it to our agent. Don't include passwords or bank details.");
+}
+function handoff() {
+  step = "wait";
+  if (user) return connect();
+  bubble("To chat live with the agent, sign in with your TaskHouse account. No account yet? Send your question by email.");
+  $("send").hidden = true; $("login").hidden = !fb;
+  choices([["Send by email", () => {
+    location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Question: " + topic) +
+      "&body=" + encodeURIComponent("Name: " + name + "\n\n" + question);
+  }], ["Start again", () => { $("login").hidden = true; $("send").hidden = false; question = ""; topic = ""; welcome(); }]]);
+}
+
+// Live chat with the real agent
+async function post(content) {
+  const { F, db } = fb;
+  const head = { lastMessage: content, lastTimestamp: F.serverTimestamp() };
+  if (user.email !== ADMIN) head.email = user.email;
+  await F.setDoc(F.doc(db, "taskhouse_chats", conv), head, { merge: true });
+  await F.addDoc(F.collection(db, "taskhouse_chats", conv, "messages"), { sender: user.email, content, timestamp: F.serverTimestamp() });
+}
+const fail = e => { console.error(e); bubble("Chat error: " + e.message); };
+function listen(id) {
+  const { F, db } = fb;
+  conv = id;
+  if (stopMsgs) stopMsgs();
+  const q = F.query(F.collection(db, "taskhouse_chats", id, "messages"), F.orderBy("timestamp", "asc"));
+  stopMsgs = F.onSnapshot(q, snap => {
+    $("log").replaceChildren();
+    snap.docs.forEach(d => { const m = d.data(); bubble(m.content, m.sender === user.email); });
+  }, fail);
+}
+async function connect() {
+  step = "live"; choices([]);
+  $("login").hidden = true; $("send").hidden = false; $("logout").hidden = false;
+  $("title").textContent = "TaskHouse agent"; $("sub").textContent = "Replies appear here";
+  conv = user.uid;
+  try {
+    if (question) {
+      await post("From reception\nName: " + name + "\nSubject: " + topic + "\n" + question);
+      question = "";
+    }
+    listen(user.uid);
+  } catch (e) { fail(e); }
+}
+function inbox() {
+  const { F, db } = fb;
+  step = "live"; choices([]); $("log").replaceChildren();
+  $("title").textContent = "Agent inbox"; $("sub").textContent = user.email;
+  $("login").hidden = true; $("send").hidden = false; $("logout").hidden = false; $("list").hidden = false;
+  const q = F.query(F.collection(db, "taskhouse_chats"), F.orderBy("lastTimestamp", "desc"));
+  stopList = F.onSnapshot(q, snap => {
+    $("list").replaceChildren(...snap.docs.map(d => new Option(d.data().email + " - " + d.data().lastMessage.slice(0, 40), d.id)));
+    if (conv) $("list").value = conv;
+    else if (snap.docs.length) listen(snap.docs[0].id);
+  }, fail);
+}
+function reset() {
+  if (stopMsgs) stopMsgs();
+  if (stopList) stopList();
+  conv = null; question = "";
+  $("list").replaceChildren(); $("list").hidden = true;
+  $("login").hidden = true; $("send").hidden = false; $("logout").hidden = true;
+  $("title").textContent = "Reception"; $("sub").textContent = "Automated assistant";
+  welcome();
+}
+
+$("send").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (!text) return;
+  $("text").value = "";
+  if (step === "live") {
+    if (!conv) return;
+    try { await post(text); } catch (err) { $("text").value = text; fail(err); }
+    return;
+  }
+  choices([]); bubble(text, true);
+  if (step === "name") { name = text; bubble("Nice to meet you, " + name + "."); pickTopic(); }
+  else { if (step !== "question") topic = topic || "Other"; question = text; handoff(); }
+};
+document.querySelectorAll("[data-chat]").forEach(b => b.onclick = () => { $("chat").hidden = false; });
+$("close").onclick = () => { $("chat").hidden = true; };
+$("list").onchange = () => listen($("list").value);
+welcome();
+
+(async () => {
   const base = "https://www.gstatic.com/firebasejs/10.7.1/firebase-";
-  const { initializeApp } = await import(base + "app.js");
-  const A = await import(base + "auth.js");
-  const F = await import(base + "firestore.js");
-  // Same project, separate session: signing out here does not affect maintenance
+  const [{ initializeApp }, A, F] = await Promise.all([import(base + "app.js"), import(base + "auth.js"), import(base + "firestore.js")]);
   const app = initializeApp(firebaseConfig, "taskhouse");
-  const auth = A.getAuth(app), db = F.getFirestore(app);
-  let user, conv, stopMsgs, stopList;
-
-  const fail = e => alert("Chat error: " + e.message);
+  const auth = A.getAuth(app);
+  fb = { A, F, auth, db: F.getFirestore(app) };
+  if (step === "wait") $("login").hidden = false;
   $("login").onsubmit = e => {
     e.preventDefault();
     A.signInWithEmailAndPassword(auth, $("email").value.trim().toLowerCase(), $("pass").value)
       .then(() => $("login").reset()).catch(fail);
   };
-  $("logout").onclick = () => A.signOut(auth);
-
-  function open(id) {
-    conv = id;
-    if (stopMsgs) stopMsgs();
-    const q = F.query(F.collection(db, "taskhouse_chats", id, "messages"), F.orderBy("timestamp", "asc"));
-    stopMsgs = F.onSnapshot(q, snap => {
-      $("msgs").replaceChildren(...snap.docs.map(d => {
-        const m = d.data(), p = document.createElement("p");
-        p.textContent = (m.sender === user.email ? "You: " : m.sender === ADMIN ? "TaskHouse: " : m.sender + ": ") + m.content;
-        return p;
-      }));
-      $("msgs").scrollTop = $("msgs").scrollHeight;
-    }, fail);
-  }
-
+  $("logout").onclick = () => A.signOut(auth).then(reset);
   A.onAuthStateChanged(auth, u => {
-    user = u; conv = null;
-    if (stopMsgs) stopMsgs();
-    if (stopList) stopList();
-    $("msgs").replaceChildren(); $("list").replaceChildren();
-    $("login").hidden = !!u; $("box").hidden = !u;
+    user = u;
     if (!u) return;
-    $("who").textContent = u.email;
-    const admin = u.email === ADMIN;
-    $("list").hidden = !admin;
-    if (!admin) return open(u.uid);
-    const q = F.query(F.collection(db, "taskhouse_chats"), F.orderBy("lastTimestamp", "desc"));
-    stopList = F.onSnapshot(q, snap => {
-      $("list").replaceChildren(...snap.docs.map(d => new Option(d.data().email + " - " + d.data().lastMessage, d.id)));
-      if (conv) $("list").value = conv;
-      else if (snap.docs.length) open(snap.docs[0].id);
-    }, fail);
+    if (u.email === ADMIN) inbox();
+    else connect();
   });
-  $("list").onchange = () => open($("list").value);
-
-  $("send").onsubmit = async e => {
-    e.preventDefault();
-    const content = $("text").value.trim(), id = conv;
-    if (!content || !id) return;
-    $("text").value = "";
-    const head = { lastMessage: content, lastTimestamp: F.serverTimestamp() };
-    if (user.email !== ADMIN) head.email = user.email;
-    try {
-      await F.setDoc(F.doc(db, "taskhouse_chats", id), head, { merge: true });
-      await F.addDoc(F.collection(db, "taskhouse_chats", id, "messages"), { sender: user.email, content, timestamp: F.serverTimestamp() });
-    } catch (err) { $("text").value = content; fail(err); }
-  };
-}
+})().catch(e => console.error("Live chat unavailable", e));
 </script>
 </body>
 </html>
