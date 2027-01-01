@@ -59,7 +59,7 @@ button,.btn{display:inline-block;margin-top:16px;background:#1f6b45;color:#fff;b
 
   <h2 id="chat">Chat with us</h2>
   <p>Questions about a task or a payment? Sign in and write to us. We will never ask you for money.</p>
-  <p id="off" hidden>Chat is not set up yet. Please use the application form.</p>
+  <p id="off" hidden>Chat could not load here. Open the page in your browser with an internet connection, or use the application form.</p>
   <form id="login">
     <label for="email">Email</label><input type="email" id="email" autocomplete="email" required>
     <label for="pass">Password</label><input type="password" id="pass" autocomplete="current-password" required>
@@ -83,7 +83,13 @@ document.getElementById("f").addEventListener("submit", e => {
 });
 </script>
 <script type="module">
-// 1. Keep firebase.js from the maintenance app in the same folder as this page
+// Same Firebase project as the maintenance app
+const firebaseConfig = {
+  apiKey: "AIzaSyDnp4fC2_cEw04ydtWOwYgVzRUsqScufFs",
+  authDomain: "cars-website-558c0.firebaseapp.com",
+  projectId: "cars-website-558c0",
+  appId: "1:142475379783:web:2849d07fb6eb8da4715d62"
+};
 // 2. The account that answers all chats
 const ADMIN = "mohamed.aouladzerouali@jobson.com";
 
@@ -92,12 +98,11 @@ start().catch(e => { console.error(e); $("off").hidden = false; $("login").hidde
 
 async function start() {
   const base = "https://www.gstatic.com/firebasejs/10.7.1/firebase-";
-  const { db: maintenanceDb } = await import("./firebase.js");
   const { initializeApp } = await import(base + "app.js");
   const A = await import(base + "auth.js");
   const F = await import(base + "firestore.js");
   // Same project, separate session: signing out here does not affect maintenance
-  const app = initializeApp(maintenanceDb.app.options, "taskhouse");
+  const app = initializeApp(firebaseConfig, "taskhouse");
   const auth = A.getAuth(app), db = F.getFirestore(app);
   let user, conv, stopMsgs, stopList;
 
